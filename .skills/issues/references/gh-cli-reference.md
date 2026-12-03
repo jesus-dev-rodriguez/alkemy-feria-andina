@@ -65,12 +65,32 @@ updatedAt, url
 gh issue view 123 --json \
   number,title,body,state,stateReason,labels,assignees,milestone,parent,subIssues,subIssuesSummary,blockedBy,blocking,comments,url
 
-# Ver ramas vinculadas al issue
+# Ver ramas vinculadas al issue (y verificar tras crear)
 gh issue develop --list 123
 
 # Crear rama vinculada desde base específica y hacer checkout
 gh issue develop 123 --base main --name "123-mi-rama" --checkout
 ```
+
+> **Ramas ya existentes:** `gh issue develop` crea una rama nueva vinculada en
+> GitHub; no enlaza por sí solo una rama remota creada previamente con `git`.
+> Si la rama ya existe, enlázala manualmente desde la sección *Development* del
+> issue en GitHub. Si el usuario autoriza explícitamente recrear la referencia
+> remota, preserva primero el commit antes de reemplazar nada:
+>
+> ```bash
+> # 1. Respaldar el commit actual localmente antes de cualquier cambio remoto
+> git branch backup/issue-123 HEAD
+> git rev-parse HEAD
+>
+> # 2. Solo tras autorización explícita del usuario: eliminar remoto previo,
+> #    recrear la rama vinculada, restaurar el commit preservado y subir
+> git push origin --delete "<rama-previa>"
+> gh issue develop 123 --base main --name "<nombre-rama>" --checkout
+> git cherry-pick <SHA_INICIAL>..backup/issue-123   # o <SHA> si es un solo commit
+> git push -u origin "<nombre-rama>"
+> gh issue develop --list 123
+> ```
 
 ---
 

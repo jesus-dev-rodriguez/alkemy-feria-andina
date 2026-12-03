@@ -18,7 +18,7 @@ especializada llamante o del usuario.
 ## 1. Preflight
 
 ```bash
-bash .skills/consumir-issues/scripts/check_gh_env.sh
+bash .skills/issues/scripts/check_gh_env.sh
 ```
 
 Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
@@ -31,6 +31,7 @@ Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
 - **Protección al sobrescribir**: `gh issue edit --body/--body-file` reemplaza todo el cuerpo; lee antes con `gh issue view <N> --json title,body` salvo reemplazo total.
 - **Validar antes de mutar**: comprueba duplicados con búsqueda previa y etiquetas válidas con `gh label list`.
 - **No destructividad**: no uses `gh issue delete` sin confirmación explícita; usa `gh issue close`.
+- **Ramas vinculadas antes de editar**: crea y verifica la rama asociada con `gh issue develop` antes de modificar archivos; nunca borres ni reemplaces una referencia remota existente sin autorización explícita y sin preservar sus commits.
 
 ## 3. Operaciones Base
 
@@ -45,7 +46,16 @@ Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
   gh issue view <N> --json number,title,body,state,labels,assignees,parent,subIssues,blockedBy,blocking,comments,url
   gh issue develop --list <N>
   ```
-  Verifica bloqueadores abiertos en `blockedBy.nodes` y revisa `CONTRIBUTING.md` antes de crear ramas.
+  Verifica bloqueadores abiertos en `blockedBy.nodes` y revisa `CONTRIBUTING.md` (si existe) antes de crear ramas.
+- **Ramas de trabajo vinculadas a la issue**:
+  1. **Crear antes de modificar archivos**: si `gh issue develop --list <N>` no devuelve ramas, créala desde GitHub antes de editar código:
+     ```bash
+     gh issue develop <N> --base main --checkout --name "<nombre-de-rama>"
+     ```
+     (Puedes omitir `--name` para usar el nombre generado por GitHub). Incluir el número de issue en el nombre, crear la rama con `git` (`git switch -c` / `git checkout -b`) y hacer `git push` **no** garantiza que GitHub la muestre en *Development*.
+  2. **Verificar la asociación**: ejecuta `gh issue develop --list <N>` tras crearla y confirma que aparece listada y reflejada en la sección *Development* de la issue en GitHub.
+  3. **Ramas que ya existen (flujo no destructivo)**: `gh issue develop` crea una rama nueva; no enlaza por sí solo una rama remota previa. Si la rama ya existe, enlázala manualmente desde la sección *Development* de GitHub. No la borres ni la recrees sin autorización explícita del usuario y sin preservar antes su commit (consulta [gh-cli-reference.md](./references/gh-cli-reference.md) para el respaldo previo).
+  4. **Operaciones independientes**: vincular una rama, vincular un PR y cerrar una issue son operaciones distintas. Ni el cierre de la issue ni la coincidencia del nombre de rama prueban ni crean la asociación de la rama.
 - **Crear issue / sub-issue**:
   ```bash
   gh issue create --title "<TITULO>" --label "<LABEL>" --body-file - <<'EOF'
