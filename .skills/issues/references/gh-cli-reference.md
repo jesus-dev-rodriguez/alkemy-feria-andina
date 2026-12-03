@@ -79,7 +79,7 @@ gh issue develop 123 --base main --name "123-mi-rama" --checkout
 Flags principales para ejecución no interactiva:
 
 - `-t, --title <string>`: título del issue (obligatorio para evitar prompt).
-- `-b, --body <string>` / `-F, --body-file <file>`: cuerpo (usa `-F -` con heredoc `<<'EOF'`).
+- `-b, --body <string>` / `-F, --body-file <file>`: cuerpo (en Windows PowerShell usa un archivo UTF-8 sin BOM con `--body-file <ruta>`; en `bash` puedes usar `-F - <<'EOF'`).
 - `-l, --label <name>`: agregar labels existentes (repetible o separadas por coma).
 - `-a, --assignee <login>`: asignar usuarios (`"@me"`, `"@copilot"` o username).
 - `-m, --milestone <name>`: asociar milestone por nombre.
@@ -105,7 +105,10 @@ sobrescribir título y cuerpo.
 # Sobrescribir solo el título
 gh issue edit 123 --title "Nuevo título"
 
-# Sobrescribir cuerpo desde heredoc (y opcionalmente título)
+# Sobrescribir cuerpo desde archivo UTF-8 sin BOM (recomendado en PowerShell)
+gh issue edit 123 --title "Nuevo título" --body-file "./issue-body.md"
+
+# Alternativa en bash con heredoc
 gh issue edit 123 --title "Nuevo título" --body-file - <<'EOF'
 Nuevo contenido completo del issue.
 EOF
@@ -141,7 +144,10 @@ gh issue edit 23 34 --add-label "help wanted"
 ## 6. Comentar, Cerrar y Reabrir
 
 ```bash
-# Agregar o editar último comentario propio
+# Agregar o editar último comentario propio (archivo UTF-8 sin BOM en PowerShell)
+gh issue comment 123 --body-file "./comment.md"
+
+# Alternativa en bash con heredoc
 gh issue comment 123 --body-file - <<'EOF'
 Actualización del estado.
 EOF
