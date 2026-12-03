@@ -56,13 +56,13 @@ Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
   ```
   Verifica bloqueadores abiertos en `blockedBy.nodes` y revisa `CONTRIBUTING.md` antes de crear ramas.
 - **Crear issue / sub-issue**:
-  Método seguro con archivo UTF-8 sin BOM (recomendado en Windows PowerShell):
+  Método seguro con archivo UTF-8 sin BOM (recomendado en Windows PowerShell; usa `'@` literal para que los backticks de Markdown no se interpreten como escapes):
   ```powershell
-  $cuerpo = @"
+  $cuerpo = @'
   ## Descripción
 
   Validación de tildes: acción, código, número y vínculo en operación.
-  "@
+  '@
   [System.IO.File]::WriteAllText("issue-body.md", $cuerpo, [System.Text.UTF8Encoding]::new($false))
   gh issue create --title "<TÍTULO>" --label "<LABEL>" --body-file "issue-body.md"
   Remove-Item "issue-body.md"
