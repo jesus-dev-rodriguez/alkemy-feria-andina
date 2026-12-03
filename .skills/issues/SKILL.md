@@ -26,8 +26,17 @@ Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
 
 ## 2. Reglas de Operación
 
-- **Sin prompts interactivos**: pasa siempre `--title` / `--body-file - <<'EOF'` (con comillas simples en `'EOF'`).
-- **Salida JSON**: usa `--json <campos>` y `-q/--jq` en lugar de texto tabular.
+- **Sin prompts interactivos y codificación UTF-8**: pasa siempre `--title` y `--body-file`.
+  - **Riesgo en Windows PowerShell**: enviar texto por tubería con `--body-file -` usa `$OutputEncoding`, que por defecto puede no ser UTF-8 y reemplazar caracteres acentuados (`á, é, í, ó, ú, ñ`) por `?` antes de que `gh` reciba el cuerpo. La sintaxis heredoc `<<'EOF'` solo aplica a `bash`.
+  - **Método recomendado (archivo UTF-8 sin BOM)**: guarda el cuerpo en un archivo UTF-8 sin BOM (en PowerShell usa `[System.IO.File]::WriteAllText($ruta, $cuerpo, [System.Text.UTF8Encoding]::new($false))`, ya que `Out-File -Encoding utf8` en PowerShell 5.1 agrega BOM), pásalo con `--body-file <ruta>` y elimina el archivo temporal al terminar.
+  - **Alternativa por entrada estándar (`--body-file -`)**: en `bash` usa `--body-file - <<'EOF'` con locale UTF-8; en PowerShell configura antes codificación UTF-8 explícita:
+    ```powershell
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    $OutputEncoding = $utf8
+    [Console]::InputEncoding = $utf8
+    [Console]::OutputEncoding = $utf8
+    ```
+- **Salida JSON y verificación de tildes**: usa `--json <campos>` y `-q/--jq` en lugar de texto tabular. Tras crear, editar o comentar con texto acentuado, consulta `gh issue view <N> --json body` (con `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` en PowerShell) y comprueba que las tildes se conservaron sin signos `?` antes de dar la operación por terminada.
 - **Protección al sobrescribir**: `gh issue edit --body/--body-file` reemplaza todo el cuerpo; lee antes con `gh issue view <N> --json title,body` salvo reemplazo total.
 - **Validar antes de mutar**: comprueba duplicados con búsqueda previa y etiquetas válidas con `gh label list`.
 - **No destructividad**: no uses `gh issue delete` sin confirmación explícita; usa `gh issue close`.
@@ -47,21 +56,26 @@ Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
   ```
   Verifica bloqueadores abiertos en `blockedBy.nodes` y revisa `CONTRIBUTING.md` antes de crear ramas.
 - **Crear issue / sub-issue**:
-  ```bash
-  gh issue create --title "<TITULO>" --label "<LABEL>" --body-file - <<'EOF'
-  <CUERPO>
-  EOF
+  Método seguro con archivo UTF-8 sin BOM (recomendado en Windows PowerShell):
+  ```powershell
+  $cuerpo = @"
+  ## Descripción
+
+  Validación de tildes: acción, código, número y vínculo en operación.
+  "@
+  [System.IO.File]::WriteAllText("issue-body.md", $cuerpo, [System.Text.UTF8Encoding]::new($false))
+  gh issue create --title "<TÍTULO>" --label "<LABEL>" --body-file "issue-body.md"
+  Remove-Item "issue-body.md"
   ```
-  Admite `--parent <N>`, `--blocked-by <N>`, `--blocking <N>`, `--assignee "@me"`. Verifica luego con `gh issue view <N> --json number,title,url`.
+  En `bash` (con locale UTF-8) también puedes usar `--body-file - <<'EOF'`. Admite `--parent <N>`, `--blocked-by <N>`, `--blocking <N>`, `--assignee "@me"`. Verifica luego con `gh issue view <N> --json number,title,body,url` que las tildes se conservaron.
 - **Editar o sobrescribir**:
   ```bash
   gh issue edit <N> --add-label "<L>" --remove-label "<L>" --parent <PADRE>
-  gh issue edit <N> --title "<TITULO>" --body-file - <<'EOF'
-  <CUERPO_COMPLETO>
-  EOF
+  gh issue edit <N> --title "<TÍTULO>" --body-file "issue-body.md"
   ```
+  (En `bash` puedes usar `--body-file - <<'EOF'`). Verifica después con `gh issue view <N> --json title,body`.
 - **Comentar, cerrar y reabrir**:
-  `gh issue comment <N> --body-file - <<'EOF'`, `gh issue close <N> --reason "completed|not planned" --comment "..."`, `gh issue reopen <N> --comment "..."`.
+  `gh issue comment <N> --body-file "comment.md"` (archivo UTF-8 sin BOM, o `--body-file - <<'EOF'` en `bash`), `gh issue close <N> --reason "completed|not planned" --comment "..."`, `gh issue reopen <N> --comment "..."`. Verifica los comentarios acentuados con `gh issue view <N> --json comments`.
 
 ## 4. Referencias Bajo Demanda
 
