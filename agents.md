@@ -25,6 +25,7 @@ No des por hecho que estos comandos funcionan hasta que los scripts correspondie
 - Usar TypeScript en modo estricto y no utilizar `any`.
 - Nombrar los dominios en castellano: `producto`, `pedido` y `cooperativa`.
 - Usar Conventional Commits con los prefijos `feat:`, `fix:`, `docs:` y `test:`.
+- Antes de modificar archivos para una issue, crear y verificar la rama vinculada siguiendo `.skills/issues/SKILL.md`; crear una rama con `git` no garantiza que GitHub la asocie.
 
 ## Restricciones
 
