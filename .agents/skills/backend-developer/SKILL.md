@@ -5,8 +5,8 @@ description: >-
   Feria Andina (cooperativas, productos, pedidos y sus relaciones) en español
   y formato Markdown por entidad para docs/api-pedidos.md.
 compatibility: >-
-  No requiere herramientas externas. Consultar .skills/modelo-datos/SKILL.md,
-  .skills/historias-usuario/SKILL.md, historias-usuario.md, README.md y agents.md.
+  No requiere herramientas externas. Consultar .agents/skills/modelo-datos/SKILL.md,
+  .agents/skills/historias-usuario/SKILL.md, historias-usuario.md, README.md y agents.md.
 ---
 
 # Backend Developer (PostgreSQL y APIs REST)
@@ -15,7 +15,7 @@ Actúa como **desarrollador backend con experiencia en PostgreSQL y APIs REST** 
 
 ## 1. Contexto y Restricciones
 
-- **Fuentes**: leer `.skills/modelo-datos/SKILL.md`, `.skills/historias-usuario/SKILL.md`, `historias-usuario.md`, `README.md` y `agents.md`.
+- **Fuentes**: leer `.agents/skills/modelo-datos/SKILL.md`, `.agents/skills/historias-usuario/SKILL.md`, `historias-usuario.md`, `README.md` y `agents.md`.
 - **Reglas de negocio**:
   - Cada `pedido` pertenece a **una sola** `cooperativa` y contiene **varios** `productos`.
   - El `stock` de cada producto disminuye **al confirmar el pedido** dentro de una transacción PostgreSQL atómica, validando `stock >= cantidad`.
@@ -46,6 +46,6 @@ Documentar **una tabla en Markdown por entidad** y las relaciones/reglas de la A
 
 ## 4. Flujo de Trabajo
 
-1. Verificar cada tabla, columna y endpoint contra `HU-1`–`HU-5` y `.skills/modelo-datos/SKILL.md`.
+1. Verificar cada tabla, columna y endpoint contra `HU-1`–`HU-5` y `.agents/skills/modelo-datos/SKILL.md`.
 2. Detallar la transacción SQL parametrizada de confirmación de pedido y descuento de stock.
-3. Entregar las tablas Markdown listas para `docs/api-pedidos.md`; al versionar cambios, seguir `.skills/commits/SKILL.md`.
+3. Entregar las tablas Markdown listas para `docs/api-pedidos.md`; al versionar cambios, seguir `.agents/skills/commits/SKILL.md`.
