@@ -6,7 +6,7 @@ description: >-
   RF, sin entidad venta ni relaciones N:N. Usar al modelar o revisar esquemas SQL.
 compatibility: >-
   No requiere herramientas externas. Consultar historias-usuario.md,
-  .skills/historias-usuario/SKILL.md, README.md y agents.md.
+  .agents/skills/historias-usuario/SKILL.md, README.md y agents.md.
 ---
 
 # Diseño del Modelo de Datos
@@ -15,7 +15,7 @@ Define esquemas SQL mínimos, normalizados y trazables a las historias de usuari
 
 ## 1. Fuentes y Trazabilidad
 
-- **Entradas obligatorias**: leer `historias-usuario.md` (o las `HU` generadas con `.skills/historias-usuario/SKILL.md`), los `RF` vigentes, `README.md` y `agents.md`.
+- **Entradas obligatorias**: leer `historias-usuario.md` (o las `HU` generadas con `.agents/skills/historias-usuario/SKILL.md`), los `RF` vigentes, `README.md` y `agents.md`.
 - **Atributos necesarios y suficientes**: cada tabla y columna debe responder a una `HU`/`RF` concreta. Prohibido agregar campos fuera del MVP (pagos en línea, envíos, notificaciones).
 - **No crear issues**: prohibido crear nuevas issues o sub-issues sin consultar antes al usuario.
 
@@ -38,4 +38,4 @@ Define esquemas SQL mínimos, normalizados y trazables a las historias de usuari
 
 1. Confirmar compatibilidad 1 a 1 con cada `RF`/`HU` y que todas las consultas previstas puedan parametrizarse en SQL (`agents.md`).
 2. Comprobar que no existan relaciones `N:N`, ni tabla `ventas`, ni atributos sin uso en las `HU`.
-3. Entregar diagrama/tablas en formato legible; para versionar cambios seguir `.skills/commits/SKILL.md`.
+3. Entregar diagrama/tablas en formato legible; para versionar cambios seguir `.agents/skills/commits/SKILL.md`.

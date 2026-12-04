@@ -6,7 +6,7 @@ description: >-
   verificables y estimación S/M/L, sin agregar alcance fuera del brief.
 compatibility: >-
   No requiere herramientas externas. Si se publican historias como issues o se
-  crean ramas vinculadas, delegar en .skills/issues/SKILL.md.
+  crean ramas vinculadas, delegar en .agents/skills/issues/SKILL.md.
 ---
 
 # Creación de Historias de Usuario (Product Owner)
@@ -17,7 +17,7 @@ Actúa como **Product Owner de Feria Andina**. Mantén el resultado breve, verif
 
 - **Fuente canónica**: leer los requerimientos (`RF`) desde `README.md` (sección *Alcance Funcional del MVP*) o el brief explícito entregado en la tarea.
 - **Límite de alcance**: prohibido inventar funcionalidades, roles o integraciones ausentes en el brief (p. ej., respetar la sección *Fuera de Alcance del MVP* de `README.md`).
-- **Separación de flujo**: no duplicar reglas de commits ni de GitHub CLI; cuando corresponda versionar o gestionar issues, seguir `agents.md` y `.skills/issues/SKILL.md`.
+- **Separación de flujo**: no duplicar reglas de commits ni de GitHub CLI; cuando corresponda versionar o gestionar issues, seguir `agents.md` y `.agents/skills/issues/SKILL.md`.
 
 ## 2. Reglas de Redacción y Estimación
 
@@ -44,7 +44,7 @@ Como [rol], quiero [acción], para [beneficio].
 - [ ] <Criterio verificable 3 (opcional, máximo 3)>
 ```
 
-Entregar las historias en la respuesta directa salvo que se pida guardarlas en un archivo o publicarlas como issues (en ese caso usar `.skills/issues/SKILL.md`).
+Entregar las historias en la respuesta directa salvo que se pida guardarlas en un archivo o publicarlas como issues (en ese caso usar `.agents/skills/issues/SKILL.md`).
 
 ## 4. Flujo de Ejecución
 

@@ -24,8 +24,8 @@ No des por hecho que estos comandos funcionan hasta que los scripts correspondie
 
 - Usar TypeScript en modo estricto y no utilizar `any`.
 - Nombrar los dominios en castellano: `producto`, `pedido` y `cooperativa`.
-- Usar Conventional Commits en español siguiendo `.skills/commits/SKILL.md`, con formato `<tipo>(<scope>): <verbo_infinitivo> <descripción>`, `body` explicativo y prefijos `feat`, `fix`, `docs`, `test`, `refactor`, `chore` o `ci`.
-- Antes de modificar archivos para una issue, crear y verificar la rama vinculada siguiendo `.skills/issues/SKILL.md`; crear una rama con `git` no garantiza que GitHub la asocie.
+- Usar Conventional Commits en español siguiendo `.agents/skills/commits/SKILL.md`, con formato `<tipo>(<scope>): <verbo_infinitivo> <descripción>`, `body` explicativo y prefijos `feat`, `fix`, `docs`, `test`, `refactor`, `chore` o `ci`.
+- Antes de modificar archivos para una issue, crear y verificar la rama vinculada siguiendo `.agents/skills/issues/SKILL.md`; crear una rama con `git` no garantiza que GitHub la asocie.
 
 ## Restricciones
 
