@@ -18,7 +18,7 @@ especializada llamante o del usuario.
 ## 1. Preflight
 
 ```bash
-bash .skills/issues/scripts/check_gh_env.sh
+bash .agents/skills/issues/scripts/check_gh_env.sh
 ```
 
 Para otro repositorio, pasa `OWNER/REPO` al script o `-R OWNER/REPO` a `gh`. Si
