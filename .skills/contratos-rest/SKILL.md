@@ -1,63 +1,59 @@
 ---
-name: disenar-contratos-rest
+name: contratos-rest
 description: >-
-  Diseña y documenta contratos de endpoints REST en docs/api-<domain>.md a
-  partir de un modelo de datos aprobado en una cadena de prompts. Usar al
-  definir método, ruta, body, respuestas exitosas y errores HTTP del MVP sin
-  escribir ni revisar código.
+  Documenta contratos de endpoints REST en docs/api-<domain>.md a partir de un
+  modelo de datos aprobado dentro de una cadena de prompts. Usar para definir
+  método, ruta, body de ejemplo, respuestas exitosas y errores HTTP del MVP de
+  cualquier dominio sin escribir ni revisar código.
 compatibility: >-
-  No requiere herramientas externas. Consultar docs/api-<domain>.md (sección
-  Modelo), historias-usuario.md, README.md, agents.md y
-  .skills/modelo-datos/SKILL.md.
+  No requiere herramientas externas. Consultar docs/api-<domain>.md (modelo
+  aprobado), historias-usuario.md, README.md y agents.md.
 ---
 
 # Contratos REST por Dominio (`docs/api-<domain>.md`)
 
-Genera o actualiza documentación de contratos REST dentro de una **cadena de prompts**, consumiendo el modelo de datos ya aprobado para producir una tabla Markdown lista para integrar en `docs/api-<domain>.md`.
+Estandariza la etapa de documentación de contratos REST en una **cadena de prompts**: convierte el modelo de datos aprobado de **cualquier dominio** en una tabla Markdown lista para integrar en `docs/api-<domain>.md`.
 
-## 1. Entradas y Cadena de Prompts
+## 1. Entradas de la Cadena de Prompts
 
-1. **Modelo aprobado (eslabón previo)**: leer la sección `## Modelo` de `docs/api-<domain>.md` (o el modelo pegado en el prompt, producido con `.skills/modelo-datos/SKILL.md` / `.skills/backend-developer/SKILL.md`).
-2. **Contexto del proyecto**: leer `historias-usuario.md` (`HU-1`–`HU-5`), `README.md` y `agents.md`.
-3. **Preservación del documento**: si `docs/api-<domain>.md` existe, agregar o actualizar `## Contratos REST` debajo de `## Modelo` **sin alterar** el modelo aprobado. Si el usuario solo entrega un fragmento o pide la tabla en respuesta, devolverla lista para copiar.
+1. **Modelo aprobado (eslabón previo):** leer la sección del modelo en `docs/api-<domain>.md` (o el modelo entregado en el prompt).
+2. **Alcance y convenciones del proyecto:** consultar `historias-usuario.md`, `README.md` y `agents.md` para alinear el contrato al MVP y a las convenciones del repositorio.
 
 ## 2. Alcance y Restricciones
 
-- **Solo documentación (sin código)**: prohibido escribir, modificar o revisar código fuente, tests o DDL SQL; tampoco rediseñar tablas aprobadas.
-- **Estricto alcance del MVP**: prohibido incluir pagos en línea, envíos/logística con seguimiento, notificaciones automáticas o entidad `venta` (`README.md`).
-- **Fidelidad al modelo**: usar nombres de dominios y campos en español (`cooperativas`, `usuarios`, `productos`, `pedidos`, `detalle_pedidos`), respetar el aislamiento por cooperativa y la secuencia `recibido` → `preparado` → `entregado`.
-- **Separación de flujo**: no crear issues ni duplicar reglas de commits; para versionar usar `.skills/commits/SKILL.md`.
+- **Solo documentación (sin código):** prohibido escribir, modificar o revisar código fuente, tests o DDL SQL; tampoco alterar ni rediseñar el modelo aprobado.
+- **Agnóstica de dominio:** aplicar el mismo estándar a cualquier `<domain>` del proyecto sin asumir reglas propias de un único módulo.
+- **Estricto alcance del MVP:** incluir únicamente endpoints y campos necesarios para cubrir las historias del dominio dentro del MVP; excluir toda capacidad fuera del alcance declarado en `README.md` o en el prompt.
+- **Idioma y fidelidad al modelo:** usar rutas en castellano y plural (`/api/<recurso>`), conservando los nombres de campos y restricciones del modelo aprobado.
+- **Sin solapamiento:** no duplicar reglas de commits ni de issues; cuando corresponda versionar, delegar en `.skills/commits/SKILL.md`.
 
-## 3. Convención de Rutas, Roles y Tabla Markdown
+## 3. Flujo de Trabajo
 
-- **Rutas en castellano bajo `/api/...`** (en plural según dominio):
-  - `producto` (`docs/api-productos.md`, `HU-2`): `/api/productos`, `/api/productos/:id` (`DELETE` como baja lógica `activo = false`).
-  - `pedido` (`docs/api-pedidos.md`, `HU-3`–`HU-5`): `/api/pedidos`, `/api/pedidos/:id/estado`, `/api/pedidos/resumen-ventas` (`GET` por producto y mes sin tabla `ventas`).
-  - `cooperativa` (`docs/api-cooperativas.md`) y acceso (`HU-1` en `docs/api-auth.md` o `docs/api-usuarios.md`: `POST /api/auth/login`).
-- **Identidad y aislamiento**: asumir que `usuario_id`, `rol` (`cooperativa` | `comprador`) y `cooperativa_id` (cuando `rol === 'cooperativa'`) se obtienen de la sesión/token autenticado, no del body enviado por el cliente.
-- **Formato obligatorio de tabla** (JSON compacto en una línea dentro de backticks; usar `—` si no hay body):
+1. **Delimitar el dominio:** identificar las entidades del modelo aprobado y las historias de usuario (`HU`) aplicables al `<domain>` solicitado.
+2. **Definir endpoints mínimos:** listar solo las operaciones necesarias para esas `HU`, evitando endpoints especulativos o de futuras fases.
+3. **Redactar la tabla Markdown:** entregar una única tabla con JSON compacto en una línea (usar `—` si no aplica body):
 
 ```markdown
-| Método | Ruta | Rol | Body de ejemplo | Respuestas exitosas | Errores |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/pedidos` | `comprador` | `{"cooperativa_id":1,"items":[{"producto_id":3,"cantidad":2}]}` | `201 {"id":10,"estado":"recibido"}` | `400/401/403/404/409 {"error":"..."}` |
+| Método | Ruta | Body de ejemplo | Respuestas exitosas | Errores |
+| :--- | :--- | :--- | :--- | :--- |
+| `<MÉTODO>` | `/api/<recurso>` | `{"campo":"valor"}` | `201 {"id":1,"campo":"valor"}` | `400/401/403/404/409 {"error":"..."}` |
 ```
 
-## 4. Guía de Códigos HTTP y Errores
+4. **Integrar en la documentación:** si existe `docs/api-<domain>.md`, agregar o actualizar la sección `## Contratos REST` debajo del modelo **sin modificar** la sección aprobada. Si el prompt pide solo la tabla o no indica archivo destino, devolver la tabla lista para copiar.
 
-Todos los errores `4xx` usan el contrato único `{ "error": string }`:
+## 4. Guía Semántica de Códigos HTTP
 
-- `200` lectura, actualización, cambio de estado o baja lógica; `201` alta de recurso o creación de pedido.
-- `400` payload inválido o campos obligatorios faltantes.
-- `401` sin sesión activa o credenciales inválidas (`HU-1`).
-- `403` rol no autorizado o intento de acceso a otra cooperativa.
-- `404` recurso inexistente o fuera de la cooperativa visible.
-- `409` conflicto de stock insuficiente al confirmar pedido (`HU-3`).
-- `422` regla de negocio o transición inválida distinta de `recibido → preparado → entregado` (`HU-4`).
+Todos los errores deben respetar el formato `{ "error": string }`:
+
+- `200`: lectura, actualización o baja exitosa; `201`: creación exitosa de un recurso.
+- `400` / `422`: payload inválido, campos obligatorios faltantes o regla de negocio incumplida.
+- `401` / `403`: autenticación ausente/inválida o permisos insuficientes.
+- `404`: recurso inexistente o inaccesible.
+- `409`: conflicto con el estado actual o unicidad del recurso.
 
 ## 5. Autoverificación Obligatoria
 
-Antes de cerrar la respuesta o guardar `docs/api-<domain>.md`, validar explícitamente las dos preguntas de evaluación del equipo:
+Antes de cerrar la respuesta o guardar `docs/api-<domain>.md`, comprobar explícitamente las dos preguntas de control del equipo:
 
-1. **¿Cubre los casos del MVP?** Confirmar trazabilidad con cada `HU` del dominio y ausencia de endpoints o campos fuera del MVP.
-2. **¿Los códigos HTTP tienen sentido?** Confirmar semántica de cada código de éxito/error y uso estricto de `{ "error": string }`.
+1. **¿Cubre los casos del MVP?** Confirmar trazabilidad con cada `HU` del dominio y ausencia de endpoints o campos fuera de alcance.
+2. **¿Los códigos HTTP tienen sentido?** Confirmar la coherencia semántica de cada código de éxito/error y el uso estricto de `{ "error": string }`.
