@@ -1,6 +1,6 @@
 # Historias de Usuario — Feria Andina (MVP)
 
-Transformación de los requerimientos funcionales `RF1` a `RF5` aplicando `.skills/historias-usuario/SKILL.md`.
+Transformación de los requerimientos funcionales `RF1` a `RF5` aplicando `.agents/skills/historias-usuario/SKILL.md`.
 
 ### HU-1: Login simple para cooperativa y comprador (Estimación: S)
 **Requisito origen:** RF1
