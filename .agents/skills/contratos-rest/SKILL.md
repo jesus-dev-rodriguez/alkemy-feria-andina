@@ -25,7 +25,7 @@ Estandariza la etapa de documentación de contratos REST en una **cadena de prom
 - **Agnóstica de dominio:** aplicar el mismo estándar a cualquier `<domain>` del proyecto sin asumir reglas propias de un único módulo.
 - **Estricto alcance del MVP:** incluir únicamente endpoints y campos necesarios para cubrir las historias del dominio dentro del MVP; excluir toda capacidad fuera del alcance declarado en `README.md` o en el prompt.
 - **Idioma y fidelidad al modelo:** usar rutas en castellano y plural (`/api/<recurso>`), conservando los nombres de campos y restricciones del modelo aprobado.
-- **Sin solapamiento:** no duplicar reglas de commits ni de issues; cuando corresponda versionar, delegar en `.skills/commits/SKILL.md`.
+- **Sin solapamiento:** no duplicar reglas de commits ni de issues; cuando corresponda versionar, delegar en `.agents/skills/commits/SKILL.md`.
 
 ## 3. Flujo de Trabajo
 
