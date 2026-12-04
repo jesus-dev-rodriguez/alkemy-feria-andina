@@ -34,7 +34,7 @@ Registra cambios en commits atómicos, no interactivos y con UTF-8 íntegro (til
 - **Máximo 1 archivo por commit**: `git diff --cached --name-only` debe devolver exactamente 1 ruta (nunca `.env` ni `.env.*` reales, salvo plantillas como `.env.example`).
 - **Dividir archivos grandes o mixtos**: si un archivo mezcla responsabilidades o cambios extensos, particiónalo en múltiples commits usando [granularizacion.md](./references/granularizacion.md).
 - **Cero comandos interactivos o ciegos**: prohibido `git add -p`, `git add -i`, `git add .`, `git add -A`, `git commit` sin `-F`/`-m`, `--amend` o `--no-verify` sin permiso explícito.
-- **Guardarraíl de rama**: verifica `git branch --show-current`; si estás en `main`/`master`, detente y delega a `.skills/issues/SKILL.md`.
+- **Guardarraíl de rama**: verifica `git branch --show-current`; si estás en `main`/`master`, detente y delega a `.agents/skills/issues/SKILL.md`.
 
 ## 3. Flujo de Ejecución
 
